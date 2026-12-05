@@ -16,3 +16,20 @@
 .chapter-card h3{line-height:1.4}
 .chapter-card p{font-size:13px}
 @media(max-width:650px){.exercise-block{padding:15px}.question p{font-size:13px}.option{font-size:12px}}
+
+/* Chapter reference tables */
+.summary-tables{margin:30px auto 0;max-width:980px;border-top:1px solid var(--line);padding-top:24px}
+.summary-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.summary-head h2{font-size:21px;color:var(--teal);margin:6px 0 0}
+.summary-head>span{font-size:11px;color:var(--muted);white-space:nowrap}
+.summary-block{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.summary-block h3{font-size:14px;color:var(--teal);margin:0 0 12px}
+.summary-scroll{overflow:auto;max-height:420px;border:1px solid #f0ece4;border-radius:7px}
+.summary-scroll table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+.summary-scroll th{position:sticky;top:0;background:#f5f1e8;color:#786442;text-align:left;font-size:10px;letter-spacing:.5px}
+.summary-scroll th,.summary-scroll td{padding:10px 12px;border-bottom:1px solid #f0ece4;vertical-align:top;line-height:1.55}
+.summary-scroll td:first-child{font-weight:600;color:#31534c;min-width:210px}
+.summary-scroll tr:last-child td{border-bottom:0}
+.source-note{font-size:10px;color:#8a928d;line-height:1.6;margin:10px 2px}
+.tip small{display:block;margin-top:8px;color:#8a928d;font-size:10px;line-height:1.5}
+@media(max-width:650px){.summary-head{align-items:flex-start;flex-direction:column}.summary-head h2{font-size:18px}.summary-block{padding:12px}.summary-scroll{max-height:360px}}
