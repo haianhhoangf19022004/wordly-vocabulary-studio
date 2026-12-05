@@ -1,7 +1,7 @@
 export type Service = { id:string; title:string; subtitle:string; goal:string; words:[string,string][]; phrases:[string,string][]; cards:string[][]; }
 const make = (s:Omit<Service,"cards">):Service => ({...s,cards:[...s.words.map(([en,vi])=>[en,vi,"","Từ vựng dịch vụ"]),...s.phrases.map(([en,vi])=>[en,vi,"","Mẫu câu tư vấn"])]});
 export const services:Service[] = [
-  {
+  make({
     "id": "purifying",
     "title": "PURIFYING TREATMENT",
     "subtitle": "Deep Cleansing & Skin Detox · Làm sạch sâu và thanh lọc da",
@@ -190,8 +190,8 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  },
-  {
+  }),
+  make({
     "id": "infinity",
     "title": "INFINITY TREATMENT",
     "subtitle": "Luxury Anti-Aging Facial Therapy · Liệu trình trẻ hóa da cao cấp",
@@ -404,8 +404,8 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  },
-  {
+  }),
+  make({
     "id": "thanh-dien",
     "title": "THANH DIỆN SIGNATURE",
     "subtitle": "The Vietnamese Facelift™ · Facial Sculpting & Lymphatic Drainage",
@@ -602,8 +602,8 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  },
-  {
+  }),
+  make({
     "id": "peel",
     "title": "PEEL TREATMENT",
     "subtitle": "Skin Renewal & Texture Improvement · Tái tạo và cải thiện bề mặt da",
@@ -852,8 +852,8 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  },
-  {
+  }),
+  make({
     "id": "infusion",
     "title": "SKIN INFUSION RITUAL",
     "subtitle": "Advanced Non-Invasive Skin Infusion · Truyền dưỡng chất không xâm lấn",
@@ -1026,8 +1026,8 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  },
-  {
+  }),
+  make({
     "id": "hifu",
     "title": "HIFU REVOLUTION",
     "subtitle": "Non-Surgical Facial Lifting & Rejuvenation · Nâng cơ và trẻ hóa không phẫu thuật",
@@ -1240,7 +1240,7 @@ export const services:Service[] = [
         "Chất lượng da tổng thể"
       ]
     ]
-  }
+  })
 ];
 
 // Bài tập lấy trực tiếp từ từ vựng và các câu gốc của từng dịch vụ.
