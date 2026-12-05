@@ -18,6 +18,11 @@ export default function HomePage() {
   const [matching, setMatching] = useState<Record<string,string>>({});
   const [checked, setChecked] = useState<Record<string,boolean>>({});
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [ipaInfo, setIpaInfo] = useState<string>("");
+  const [ipaLoading, setIpaLoading] = useState(false);
+  const [ipaAudioUrl, setIpaAudioUrl] = useState<string>("");
+  const [ipaForCurrent, setIpaForCurrent] = useState<string>("");
+  const [pronunciationStatus, setPronunciationStatus] = useState<string>("");
 
   useEffect(() => {
     try { const saved = localStorage.getItem(STORAGE); if (saved) setRemembered(JSON.parse(saved)); } catch {}
@@ -43,14 +48,47 @@ export default function HomePage() {
     setRemembered(old=>({...old,[`${chapter.id}-${cardIndex}`]:value}));
     if (cardIndex < cards.length-1) { setCardIndex(i=>i+1); setFlipped(false); }
   }
-  function speak(text:string) {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  async function speak(text:string) {
+    if (typeof window === "undefined") return;
+    setPronunciationStatus("Đang tìm audio từ điển…");
+    // Ưu tiên audio từ điển miễn phí khi mục từ có bản ghi phát âm US.
+    // Nếu không có audio phù hợp, chuyển sang giọng English (US) của trình duyệt.
+    if (/^[A-Za-z][A-Za-z'-]*$/.test(text.trim()) && ipaAudioUrl) {
+      const audio = new Audio(ipaAudioUrl);
+      audio.onended = () => setPronunciationStatus("Đã phát audio từ điển (US).");
+      audio.onerror = () => speakWithDeviceVoice(text);
+      try {
+        await audio.play();
+        setPronunciationStatus("Đang phát audio từ điển (US)…");
+      } catch {
+        speakWithDeviceVoice(text);
+      }
+      return;
+    }
+    speakWithDeviceVoice(text);
+  }
+  function speakWithDeviceVoice(text:string) {
+    if (!("speechSynthesis" in window)) {
+      setPronunciationStatus("Thiết bị/trình duyệt này không hỗ trợ đọc văn bản.");
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-US"; utterance.rate = 0.92; utterance.pitch = 1.04; utterance.volume = 1;
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find(v => /female|samantha|aria|jenny|zira|susan/i.test(v.name) && /^en(-|_)/i.test(v.lang)) || voices.find(v => /^en-US/i.test(v.lang));
-    if (preferred) utterance.voice = preferred;
+    utterance.lang = "en-US";
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    const chooseVoice = () => {
+      const voices = window.speechSynthesis.getVoices();
+      const usVoices = voices.filter(v => /^en-US$/i.test(v.lang));
+      const preferred = usVoices.find(v => /samantha|ava|aria|jenny|zira|susan/i.test(v.name)) || usVoices.find(v => /natural|neural|premium/i.test(v.name)) || usVoices[0];
+      if (preferred) utterance.voice = preferred;
+    };
+    chooseVoice();
+    utterance.onstart = () => setPronunciationStatus("Đang đọc bằng giọng English (US) trên thiết bị…");
+    utterance.onend = () => setPronunciationStatus("Đã đọc xong.");
+    utterance.onerror = () => setPronunciationStatus("Không phát được âm thanh. Hãy kiểm tra âm lượng và cài đặt giọng đọc English (US) trên thiết bị.");
+    window.speechSynthesis.onvoiceschanged = chooseVoice;
     window.speechSynthesis.speak(utterance);
   }
   const isPhrase = (s:string) => s.trim().split(/\s+/).length > 5 || /[?.!]/.test(s);
@@ -60,7 +98,53 @@ export default function HomePage() {
   const activeCurrent = activeCards[cardIndex] || [];
   const activeKey = chapter ? `${chapter.id}-${tab}-${cardIndex}` : "";
 
-  useEffect(()=>{ setCardIndex(0); setFlipped(false); },[tab,chapterId]);
+  useEffect(() => {
+    let cancelled = false;
+    async function loadIPA() {
+      setIpaInfo("");
+      setIpaAudioUrl("");
+      setIpaForCurrent("");
+      if (!activeCurrent[0] || tab !== "tu-vung") return;
+      const tokens = activeCurrent[0].match(/[A-Za-z][A-Za-z'-]*/g) || [];
+      const uniqueTokens = [...new Set(tokens)].slice(0, 4);
+      if (!uniqueTokens.length) return;
+      setIpaLoading(true);
+      try {
+        const results = await Promise.all(uniqueTokens.map(async token => {
+          const cacheKey = `sorella-ipa-${token.toLowerCase()}`;
+          try {
+            const cached = sessionStorage.getItem(cacheKey);
+            if (cached) return JSON.parse(cached);
+          } catch {}
+          const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(token.toLowerCase())}`);
+          if (!response.ok) return {word:token, ipa:""};
+          const entries = await response.json();
+          const phonetics = entries.flatMap((entry:any) => entry.phonetics || []);
+          const us = phonetics.find((item:any) => item.text && item.audio && /(?:-us|_us|en-us)/i.test(item.audio));
+          const any = phonetics.find((item:any) => item.text);
+          const result = {word:token, ipa:(us || any)?.text || "", audio:us?.audio || "", accent:us ? "US" : "dictionary"};
+          try { sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch {}
+          return result;
+        }));
+        if (!cancelled) {
+          const found = results.filter((r:any) => r.ipa);
+          setIpaInfo(found.map((r:any) => `${r.word}: ${r.ipa}${r.accent === "US" ? " (US)" : " (biến thể từ điển; chưa xác nhận US)"}`).join(" · ") || "Chưa tìm thấy phiên âm IPA đáng tin cậy cho mục này.");
+          const exactSingleWord = /^[A-Za-z][A-Za-z'-]*$/.test(activeCurrent[0].trim());
+          if (exactSingleWord) {
+            const exact = results.find((r:any)=>r.word.toLowerCase()===activeCurrent[0].trim().toLowerCase());
+            setIpaAudioUrl(exact?.audio || "");
+            setIpaForCurrent(exact?.accent === "US" ? exact.ipa : "");
+          }
+        }
+      } catch {
+        if (!cancelled) setIpaInfo("Không kết nối được từ điển IPA. Bạn vẫn có thể nghe bằng giọng English (US) trên thiết bị.");
+      } finally { if (!cancelled) setIpaLoading(false); }
+    }
+    loadIPA();
+    return () => { cancelled = true; };
+  }, [activeCurrent[0], tab]);
+
+  useEffect(()=>{ setCardIndex(0); setFlipped(false); setIpaInfo(""); setIpaAudioUrl(""); setIpaForCurrent(""); setPronunciationStatus(""); },[tab,chapterId,selectedServiceId]);
 
   return <div className="app">
     <header className="topbar">
@@ -102,7 +186,9 @@ export default function HomePage() {
                 {flipped&&activeCurrent[3]&&<p>{activeCurrent[3]}</p>}
                 {!flipped&&<span className="tap-hint">Chạm vào thẻ để xem nghĩa</span>}
               </button>
-              <div className="flash-actions"><button className="sound" onClick={()=>speak(activeCurrent[0])}><Volume2 size={18}/> Nghe phát âm</button><button className="flip" onClick={()=>setFlipped(!flipped)}>Lật thẻ</button></div>
+              <div className="flash-actions"><button className="sound" onClick={()=>speak(activeCurrent[0])}><Volume2 size={18}/> Nghe phát âm (US)</button><button className="flip" onClick={()=>setFlipped(!flipped)}>Lật thẻ</button></div>
+              {tab === "tu-vung" && flipped && <div className="ipa-panel"><b>Phiên âm IPA</b><p>{ipaLoading ? "Đang tra từ điển…" : (ipaInfo || "Chưa có dữ liệu IPA cho mục này.")}</p><small>Nguồn IPA: Free Dictionary API (dữ liệu Wiktionary). Không tự suy đoán phiên âm. Audio từ điển chỉ dùng khi nguồn ghi rõ US; các trường hợp còn lại dùng giọng English (US) có sẵn trên thiết bị.</small></div>}
+              {pronunciationStatus && <div className="pronunciation-status" aria-live="polite">{pronunciationStatus}</div>}
               <div className="memory-actions"><button className="not-known" onClick={()=>markRemembered(false)}><RotateCcw size={17}/> Chưa nhớ · học lại</button><button className="known" onClick={()=>markRemembered(true)}><CheckCircle2 size={17}/> Đã nhớ · thẻ tiếp</button></div>
               <div className="card-navigation"><button onClick={prevCard} disabled={cardIndex===0}><ChevronLeft/> Trước</button><button onClick={nextCard} disabled={cardIndex===activeCards.length-1}>Tiếp <ChevronRight/></button></div>
             </div> : <div className="empty">Chương này chưa có mục nội dung ở phần đang chọn.</div>}

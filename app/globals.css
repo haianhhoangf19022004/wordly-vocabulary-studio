@@ -37,3 +37,9 @@
 .table-speak{border:0;background:none;color:var(--teal);padding:0;display:inline-flex;align-items:center;gap:7px;text-align:left;font-weight:600}
 .table-speak svg{color:#9b865e;flex-shrink:0}
 @media(max-width:650px){.service-grid{grid-template-columns:1fr;gap:10px}.service-card{min-height:140px;padding:17px}.summary-heading{padding:13px}.summary-table{font-size:11px}.summary-table td,.summary-table th{padding:10px 11px}.service-card h3{font-size:16px}}
+
+.ipa-panel{margin:14px auto 0;max-width:860px;padding:14px 16px;border:1px solid #e7dfd1;border-radius:14px;background:#fbf8f1;color:#19463f;text-align:left}
+.ipa-panel b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a4864d}
+.ipa-panel p{margin:7px 0 5px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.ipa-panel small{display:block;color:#77766e;font-size:11px;line-height:1.5}
+.pronunciation-status{margin:8px auto 0;max-width:860px;color:#68736d;font-size:12px;text-align:center;min-height:18px}

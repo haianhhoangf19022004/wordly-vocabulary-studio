@@ -301,70 +301,428 @@ export const chapters: Chapter[] = [
         "Tôi có thể hỗ trợ bạn đổi lịch không?",
         "",
         "Câu luyện tập đổi lịch."
+      ],
+      [
+        "Appointment",
+        "Lịch hẹn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Booking",
+        "Đặt lịch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Reservation",
+        "Đặt chỗ / lịch hẹn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Reception",
+        "Quầy lễ tân",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Receptionist",
+        "Nhân viên lễ tân",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Availability",
+        "Khung giờ còn trống",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Available time slot",
+        "Khung giờ còn trống",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Fully booked",
+        "Đã kín lịch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Walk-in customer",
+        "Khách không đặt lịch trước",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Guest",
+        "Khách",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Full name",
+        "Họ và tên",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Contact number",
+        "Số điện thoại liên hệ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Confirmation",
+        "Sự xác nhận",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Reschedule",
+        "Đổi lịch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Cancel an appointment",
+        "Hủy lịch hẹn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Waiting area",
+        "Khu vực chờ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Consultation",
+        "Buổi tư vấn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Skin concern",
+        "Vấn đề da quan tâm",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Service menu",
+        "Danh mục dịch vụ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Check the booking",
+        "Kiểm tra lịch đặt",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Our therapist will be with you shortly.",
+        "Kỹ thuật viên sẽ đến hỗ trợ bạn ngay.",
+        "",
+        "Thông báo khách chờ kỹ thuật viên."
+      ],
+      [
+        "Everything is confirmed. Please have a seat.",
+        "Mọi thông tin đã được xác nhận. Mời bạn ngồi.",
+        "",
+        "Xác nhận booking và hướng dẫn khách."
+      ],
+      [
+        "Let me check your booking.",
+        "Để tôi kiểm tra lịch hẹn của bạn.",
+        "",
+        "Kiểm tra thông tin đặt lịch."
       ]
     ],
     "scenarios": [
       {
-        "q": "Khách bước vào spa. Bạn nên mở lời thế nào?",
+        "q": "Khách bước vào spa và chưa nói rõ nhu cầu. Bạn nên mở lời thế nào?",
         "options": [
-          "Welcome to Sorella! Do you have an appointment today?",
-          "Your skin may need some time to recover.",
-          "Please follow the aftercare instructions."
-        ],
-        "a": 0,
-        "why": "Đây là câu chào đón và xác nhận lịch hẹn."
-      },
-      {
-        "q": "Khách nói: “Yes, I have an appointment at 2 PM.” Bạn cần hỏi gì tiếp theo?",
-        "options": [
-          "May I have your name, please?",
-          "May I cleanse your face now?",
+          "Please follow the aftercare instructions.",
+          "How may I help you today?",
           "Is the pressure okay?"
         ],
-        "a": 0,
-        "why": "Lễ tân cần xin tên để kiểm tra booking."
+        "a": 1,
+        "why": "Đây là câu hỏi mở đầu tại quầy lễ tân."
       },
       {
-        "q": "Khách chưa đặt lịch và nói: “I’d like to have a facial.” Bạn nên hỏi gì?",
+        "q": "Khách xác nhận có lịch lúc 2 PM. Bạn cần xin thông tin gì để kiểm tra?",
         "options": [
-          "May I ask what your main skin concern is?",
+          "May I have your name, please?",
           "Would you like an extra blanket?",
-          "Your treatment is now complete."
+          "May I cleanse your face now?"
         ],
         "a": 0,
-        "why": "Hỏi vấn đề da khách quan tâm trước khi hướng dẫn gặp tư vấn viên."
+        "why": "Xin tên khách để kiểm tra booking."
+      },
+      {
+        "q": "Bạn cần kiểm tra lịch đặt trước khi xác nhận. Câu nào phù hợp?",
+        "options": [
+          "Everything is cancelled.",
+          "I’ll stop the treatment.",
+          "Let me check your booking."
+        ],
+        "a": 2,
+        "why": "Không xác nhận trước khi kiểm tra booking."
+      },
+      {
+        "q": "Khách đang chờ ở quầy. Bạn mời khách ngồi thế nào?",
+        "options": [
+          "Please leave now.",
+          "Please have a seat.",
+          "Please stand here."
+        ],
+        "a": 1,
+        "why": "Đây là cách mời khách ngồi lịch sự."
+      },
+      {
+        "q": "Bạn muốn hỏi khách có muốn dùng nước không. Chọn câu phù hợp.",
+        "options": [
+          "Would you like some water?",
+          "Do you have any allergies?",
+          "Is the temperature comfortable?"
+        ],
+        "a": 0,
+        "why": "Đây là câu mời khách dùng nước."
+      },
+      {
+        "q": "Khách muốn làm facial nhưng chưa đặt lịch. Bạn nên làm gì?",
+        "options": [
+          "Confirm a booking without checking.",
+          "Promise an immediate treatment slot.",
+          "Ask about their main skin concern and guide them to the consultant."
+        ],
+        "a": 2,
+        "why": "Khách chưa đặt lịch cần được hỏi nhu cầu và hướng dẫn đúng người."
       },
       {
         "q": "Khách muốn đổi lịch. Bạn nên nói gì?",
         "options": [
+          "The treatment is complete.",
           "Let me check our availability for you.",
-          "Everything is confirmed.",
-          "I’ll stop now."
+          "Everything is confirmed."
+        ],
+        "a": 1,
+        "why": "Cần kiểm tra lịch trống trước khi trả lời."
+      },
+      {
+        "q": "Khách đến sớm 20 phút. Bạn nên làm gì trước?",
+        "options": [
+          "Welcome the guest, confirm their name and check the booking.",
+          "Tell them the treatment is ready without checking.",
+          "Ask them to leave and return later."
         ],
         "a": 0,
-        "why": "Đây là câu cần nhớ trong bài tập Chương 2."
+        "why": "Tình huống đóng vai của tài liệu yêu cầu chào khách, xác nhận tên và mời chờ."
+      },
+      {
+        "q": "Khách hỏi có thể đặt lịch vào một khung giờ cụ thể không, nhưng bạn chưa kiểm tra lịch. Bạn nói gì?",
+        "options": [
+          "That time is definitely available.",
+          "We are always available.",
+          "Let me check our availability for you."
+        ],
+        "a": 2,
+        "why": "Không tự xác nhận slot khi chưa kiểm tra."
+      },
+      {
+        "q": "Khách nói: “I’d like to have a facial.” Bạn nên hỏi gì để tìm hiểu nhu cầu?",
+        "options": [
+          "Would you like me to stop?",
+          "May I ask what your main skin concern is?",
+          "Is the pressure okay?"
+        ],
+        "a": 1,
+        "why": "Câu hỏi giúp xác định mối quan tâm chính của khách."
+      },
+      {
+        "q": "Bạn đã kiểm tra và lịch hẹn được xác nhận. Câu nào phù hợp?",
+        "options": [
+          "Everything is confirmed.",
+          "I don't understand.",
+          "I’ll report this incident."
+        ],
+        "a": 0,
+        "why": "Câu xác nhận booking đã được kiểm tra."
+      },
+      {
+        "q": "Bạn cần báo khách kỹ thuật viên sẽ đến hỗ trợ sớm. Chọn câu đúng.",
+        "options": [
+          "Our manager will refund you shortly.",
+          "Your skin will recover shortly.",
+          "Our therapist will be with you shortly."
+        ],
+        "a": 2,
+        "why": "Đây là câu có trong danh sách 8 câu nhân viên cần nói thành thạo."
+      },
+      {
+        "q": "Khách hỏi quầy lễ tân ở đâu. Từ nào chỉ quầy lễ tân?",
+        "options": [
+          "Waiting area",
+          "Reception",
+          "Treatment bed"
+        ],
+        "a": 1,
+        "why": "Reception là quầy lễ tân."
+      },
+      {
+        "q": "Khách hỏi nơi ngồi chờ. Từ nào phù hợp?",
+        "options": [
+          "Waiting area",
+          "Treatment area",
+          "Service menu"
+        ],
+        "a": 0,
+        "why": "Waiting area là khu vực chờ."
+      },
+      {
+        "q": "Khách muốn hủy lịch. Từ nào diễn tả hành động này?",
+        "options": [
+          "Reschedule",
+          "Confirm",
+          "Cancel"
+        ],
+        "a": 2,
+        "why": "Cancel có nghĩa là hủy."
+      },
+      {
+        "q": "Khách muốn chuyển lịch sang ngày khác. Từ nào phù hợp?",
+        "options": [
+          "Accommodate",
+          "Reschedule",
+          "Cancel"
+        ],
+        "a": 1,
+        "why": "Reschedule là đổi lịch."
+      },
+      {
+        "q": "Bạn cần xin số điện thoại khách. Cụm từ nào phù hợp?",
+        "options": [
+          "Phone number",
+          "Treatment steps",
+          "Skin concern"
+        ],
+        "a": 0,
+        "why": "Phone number là số điện thoại."
+      },
+      {
+        "q": "Khách không có booking và đến trực tiếp. Cụm từ nào mô tả khách này?",
+        "options": [
+          "Fully booked guest",
+          "Confirmed therapist",
+          "Walk-in customer"
+        ],
+        "a": 2,
+        "why": "Walk-in customer là khách đến trực tiếp không đặt lịch."
+      },
+      {
+        "q": "Khách hỏi lịch đã được xác nhận chưa. Từ nào diễn tả sự xác nhận?",
+        "options": [
+          "Discomfort",
+          "Confirmation",
+          "Cancellation"
+        ],
+        "a": 1,
+        "why": "Confirmation là sự xác nhận."
+      },
+      {
+        "q": "Sau khi xác nhận booking, bạn nên hướng dẫn khách làm gì?",
+        "options": [
+          "Please have a seat. Would you like some water?",
+          "Please leave immediately.",
+          "Let me stop the treatment."
+        ],
+        "a": 0,
+        "why": "Phù hợp với flow đón tiếp trong hội thoại mẫu."
       }
     ],
     "matching": [
       [
-        "Do you have an appointment today?",
-        "Hôm nay bạn có lịch hẹn không?"
+        "Appointment",
+        "Lịch hẹn"
       ],
       [
-        "May I have your name, please?",
-        "Cho tôi xin tên của bạn nhé?"
+        "Reservation",
+        "Đặt chỗ / đặt lịch"
       ],
       [
-        "Please have a seat.",
-        "Mời bạn ngồi."
+        "Guest / Client",
+        "Khách hàng"
       ],
       [
-        "Would you like some water?",
-        "Bạn có muốn dùng chút nước không?"
+        "Reception",
+        "Quầy lễ tân"
       ],
       [
-        "Let me check our availability for you.",
-        "Để tôi kiểm tra khung giờ còn trống giúp bạn."
+        "Treatment room",
+        "Phòng điều trị / phòng dịch vụ"
+      ],
+      [
+        "Waiting area",
+        "Khu vực chờ"
+      ],
+      [
+        "Name",
+        "Tên"
+      ],
+      [
+        "Phone number",
+        "Số điện thoại"
+      ],
+      [
+        "Available",
+        "Còn trống / có thể sắp xếp"
+      ],
+      [
+        "Fully booked",
+        "Đã kín lịch"
+      ],
+      [
+        "Reschedule",
+        "Đổi lịch"
+      ],
+      [
+        "Cancel",
+        "Hủy"
+      ],
+      [
+        "Refreshments",
+        "Đồ uống / đồ ăn nhẹ"
+      ],
+      [
+        "Please have a seat",
+        "Mời bạn ngồi"
+      ],
+      [
+        "Receptionist",
+        "Nhân viên lễ tân"
+      ],
+      [
+        "Availability",
+        "Khả năng sắp xếp / lịch trống"
+      ],
+      [
+        "Available time slot",
+        "Khung giờ còn trống"
+      ],
+      [
+        "Walk-in customer",
+        "Khách đến trực tiếp không đặt lịch"
+      ],
+      [
+        "Confirmation",
+        "Xác nhận"
+      ],
+      [
+        "Skin concern",
+        "Vấn đề da quan tâm"
       ]
     ]
   },
@@ -1450,66 +1808,518 @@ export const chapters: Chapter[] = [
         "Tôi sẽ thao tác nhẹ nhàng hơn. Như vậy đã dễ chịu hơn chưa?",
         "",
         "Khi khách thấy lực tay mạnh."
+      ],
+      [
+        "Treatment steps",
+        "Các bước liệu trình",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Skin concerns",
+        "Các vấn đề da",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Treatment room",
+        "Phòng treatment",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Treatment bed",
+        "Giường treatment",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Position",
+        "Tư thế",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Comfortable",
+        "Thoải mái",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Extra blanket",
+        "Chăn thêm",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Cleanse",
+        "Làm sạch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Cleanser",
+        "Sản phẩm làm sạch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Makeup removal",
+        "Tẩy trang",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Treatment area",
+        "Vùng điều trị",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Pressure",
+        "Lực tay / áp lực",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Temperature",
+        "Nhiệt độ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Discomfort",
+        "Cảm giác khó chịu",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Adjust",
+        "Điều chỉnh",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Gentle",
+        "Nhẹ nhàng",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Apply",
+        "Thoa / đắp",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Remove",
+        "Loại bỏ / lấy đi",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Mask",
+        "Mặt nạ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Pause the treatment",
+        "Tạm dừng liệu trình",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "I’ll make sure you’re comfortable before we start.",
+        "Tôi sẽ đảm bảo bạn thoải mái trước khi bắt đầu.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Would you be comfortable if I adjusted the towel?",
+        "Bạn có thoải mái nếu tôi điều chỉnh khăn không?",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’d like to explain this step before proceeding.",
+        "Tôi muốn giải thích bước này trước khi thực hiện.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "You may feel mild tingling during this step.",
+        "Bạn có thể cảm thấy châm chích nhẹ ở bước này.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll explain the next step before we proceed.",
+        "Tôi sẽ giải thích bước tiếp theo trước khi thực hiện.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "We’ll follow the personalized treatment mapping.",
+        "Chúng tôi sẽ thực hiện theo bản đồ điều trị cá nhân hóa.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll begin with gentle movements around this area.",
+        "Tôi sẽ bắt đầu bằng những thao tác nhẹ nhàng quanh vùng này.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "The treatment is now complete. Please take your time.",
+        "Liệu trình đã hoàn tất. Bạn cứ từ từ nhé.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’m sorry. I’ll stop and check.",
+        "Tôi xin lỗi. Tôi sẽ dừng lại và kiểm tra.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll stop for a moment and check.",
+        "Tôi sẽ dừng lại một chút để kiểm tra.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Of course. I’ll make it gentler.",
+        "Tất nhiên rồi. Tôi sẽ điều chỉnh nhẹ nhàng hơn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Thank you for telling me. I’ll stop.",
+        "Cảm ơn bạn đã cho tôi biết. Tôi sẽ dừng lại.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Before we begin, I’ll explain the treatment steps. We’ll start with cleansing, followed by the steps selected for your skin condition.",
+        "Trước khi bắt đầu, tôi sẽ giải thích các bước của liệu trình. Chúng ta sẽ bắt đầu với bước làm sạch, sau đó là các bước được lựa chọn theo tình trạng da của bạn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Of course. I’ll explain each step before proceeding. Please let me know if you feel uncomfortable at any time.",
+        "Tất nhiên. Tôi sẽ giải thích từng bước trước khi thực hiện. Vui lòng cho tôi biết bất cứ khi nào bạn cảm thấy không thoải mái.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Thank you for telling me. I’ll stop for a moment and check your skin. Please let me know if the sensation continues.",
+        "Cảm ơn bạn đã cho tôi biết. Tôi sẽ dừng lại một chút và kiểm tra da. Vui lòng cho tôi biết nếu cảm giác này tiếp tục.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "You’re welcome.",
+        "Không có gì.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll inform the person in charge so we can follow the appropriate procedure.",
+        "Tôi sẽ thông báo cho người phụ trách để chúng tôi thực hiện theo quy trình phù hợp.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Of course. I’ll stop now. Are you comfortable? I’ll let the manager know and assist you.",
+        "Tất nhiên. Tôi sẽ dừng ngay. Bạn có thoải mái không? Tôi sẽ báo quản lý và hỗ trợ bạn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
       ]
     ],
     "scenarios": [
       {
-        "q": "Bạn chuẩn bị chạm vào mặt khách để làm sạch. Bạn nên nói gì trước?",
+        "q": "Trước khi bắt đầu treatment, bạn nên làm gì?",
+        "options": [
+          "Discuss another guest’s information.",
+          "Briefly explain the treatment steps.",
+          "Start without telling the guest."
+        ],
+        "a": 1,
+        "why": "Sorella yêu cầu thông báo và giải thích ngắn gọn trước khi thao tác."
+      },
+      {
+        "q": "Bạn chuẩn bị làm sạch mặt khách. Câu nào cần nói trước?",
         "options": [
           "May I cleanse your face now?",
-          "Your treatment is complete.",
+          "The treatment is complete.",
           "I’ll get back to you."
         ],
         "a": 0,
-        "why": "Cần thông báo và xin phép trước khi thao tác."
+        "why": "Cần xin phép trước khi chạm và thao tác."
       },
       {
-        "q": "Khách nói: “The pressure is too strong.” Bạn phản hồi thế nào?",
+        "q": "Bạn sẽ thao tác vùng này trước. Cách nói nào đúng?",
         "options": [
-          "I’ll make it gentler. Is this better?",
-          "It’s normal. Don't worry.",
-          "Let's continue."
+          "I have already finished this area.",
+          "You cannot ask me to stop.",
+          "I’m going to work on this area first. Is that okay?"
+        ],
+        "a": 2,
+        "why": "Thông báo vùng thao tác và xin phép khách."
+      },
+      {
+        "q": "Khách có thể yêu cầu dừng treatment khi nào?",
+        "options": [
+          "Only with another booking.",
+          "At any time.",
+          "Only after the session."
+        ],
+        "a": 1,
+        "why": "Khách có quyền yêu cầu dừng bất cứ lúc nào."
+      },
+      {
+        "q": "Khách nói: “The pressure is too strong.” Bạn nên phản hồi thế nào?",
+        "options": [
+          "Of course. I’ll make it gentler.",
+          "It’s normal. Don’t worry.",
+          "You must continue."
         ],
         "a": 0,
-        "why": "Cần ghi nhận phản hồi và điều chỉnh theo quy trình."
+        "why": "Ghi nhận phản hồi và điều chỉnh nếu phù hợp theo quy trình."
       },
       {
-        "q": "Khách nói: “Please stop.” Bạn nên chọn câu nào?",
+        "q": "Khách nói: “I want to stop.” Bạn cần nói gì?",
         "options": [
-          "Of course. I’ll stop now.",
           "Please wait until the end.",
-          "It won't hurt."
+          "It won't hurt.",
+          "Of course. I’ll stop now."
         ],
-        "a": 0,
-        "why": "Tôn trọng quyền dừng của khách."
+        "a": 2,
+        "why": "Tôn trọng yêu cầu dừng của khách."
       },
       {
-        "q": "Thứ tự đúng trong công thức giao tiếp tại phòng treatment là gì?",
+        "q": "Bạn cần kiểm tra khách có thoải mái không. Chọn câu phù hợp.",
+        "options": [
+          "What is your budget?",
+          "Are you comfortable?",
+          "Are you fully booked?"
+        ],
+        "a": 1,
+        "why": "Đây là câu hỏi kiểm tra cảm nhận."
+      },
+      {
+        "q": "Bạn cần hỏi nhiệt độ có dễ chịu không. Chọn câu đúng.",
+        "options": [
+          "Is the temperature comfortable?",
+          "Is the price comfortable?",
+          "Is your appointment confirmed?"
+        ],
+        "a": 0,
+        "why": "Câu hỏi dùng để kiểm tra cảm nhận về nhiệt độ."
+      },
+      {
+        "q": "Khách nói da đang cảm thấy quá nóng. Bạn nên làm gì?",
+        "options": [
+          "Tell the guest it is definitely normal.",
+          "Continue without checking.",
+          "Stop for a moment and check according to the protocol."
+        ],
+        "a": 2,
+        "why": "Tài liệu yêu cầu dừng/kiểm tra theo protocol và không tự kết luận."
+      },
+      {
+        "q": "Bạn chuẩn bị đắp mask. Câu chuyển tiếp phù hợp là gì?",
+        "options": [
+          "Your price depends on the menu.",
+          "I’ll apply a mask now. Please relax.",
+          "I’ll cancel your booking now."
+        ],
+        "a": 1,
+        "why": "Đây là câu chuyển tiếp cho bước đắp mask."
+      },
+      {
+        "q": "Bạn chuẩn bị tẩy trang. Câu nào phù hợp?",
+        "options": [
+          "I’m going to remove your makeup first.",
+          "I’ll report this to our manager.",
+          "Would you like to reschedule?"
+        ],
+        "a": 0,
+        "why": "Đây là câu thông báo bước tẩy trang."
+      },
+      {
+        "q": "Khi thực hiện peel, khách có thể cảm thấy gì theo câu mẫu?",
+        "options": [
+          "A guaranteed result.",
+          "No sensation at all.",
+          "Mild tingling."
+        ],
+        "a": 2,
+        "why": "Câu mẫu nói khách có thể cảm thấy châm chích nhẹ."
+      },
+      {
+        "q": "Khi thực hiện HIFU, câu nào mô tả đúng nội dung trong tài liệu?",
+        "options": [
+          "The result is guaranteed for everyone.",
+          "We’ll follow the personalized treatment mapping.",
+          "We’ll change the treatment without asking."
+        ],
+        "a": 1,
+        "why": "Tài liệu nêu câu về bản đồ điều trị cá nhân hóa."
+      },
+      {
+        "q": "Khi thực hiện Thanh Diện, câu chuyển tiếp nào có trong tài liệu?",
+        "options": [
+          "I’ll begin with gentle movements around this area.",
+          "I’ll give you a discount now.",
+          "Your booking is fully booked."
+        ],
+        "a": 0,
+        "why": "Đây là câu giao tiếp mẫu cho Thanh Diện."
+      },
+      {
+        "q": "Khách cảm thấy không thoải mái. Câu nào phù hợp để phản hồi?",
+        "options": [
+          "You are overreacting.",
+          "We cannot stop now.",
+          "Thank you for telling me. I’ll stop."
+        ],
+        "a": 2,
+        "why": "Không tranh luận với cảm nhận của khách."
+      },
+      {
+        "q": "Bạn cần điều chỉnh lực tay theo mong muốn của khách. Hỏi thế nào?",
+        "options": [
+          "Would you like a new price?",
+          "Would you like me to adjust the pressure?",
+          "Would you like to cancel your booking?"
+        ],
+        "a": 1,
+        "why": "Đây là câu hỏi trong phần kiểm tra mức độ thoải mái."
+      },
+      {
+        "q": "Trình tự giao tiếp trong phòng treatment theo tài liệu là gì?",
         "options": [
           "TELL → ASK → DO → CHECK",
           "DO → TELL → CHECK → ASK",
-          "ASK → DO → LEAVE → CHECK"
+          "ASK → LEAVE → DO → TELL"
         ],
         "a": 0,
-        "why": "Nói trước → xin phép → thực hiện → kiểm tra cảm nhận."
+        "why": "Đây là công thức ghi nhớ của Chương 5."
+      },
+      {
+        "q": "Khách hỏi về bước tiếp theo. Bạn nên làm gì?",
+        "options": [
+          "Proceed without explaining.",
+          "Ignore the question.",
+          "Explain the next step before proceeding."
+        ],
+        "a": 2,
+        "why": "Khách cần được thông báo trước mỗi bước."
+      },
+      {
+        "q": "Khách báo đau trong treatment. Bạn nên phản hồi thế nào?",
+        "options": [
+          "Please be quiet.",
+          "I’m sorry. I’ll stop and check.",
+          "It’s normal. Don’t worry."
+        ],
+        "a": 1,
+        "why": "Tài liệu yêu cầu dừng thao tác, kiểm tra và báo người phụ trách nếu cần."
+      },
+      {
+        "q": "Sau khi treatment hoàn tất, câu nào phù hợp?",
+        "options": [
+          "The treatment is now complete. Please take your time.",
+          "Your treatment has not started.",
+          "Your appointment is cancelled."
+        ],
+        "a": 0,
+        "why": "Đây là câu kết thúc có trong phần chuyển tiếp các bước dịch vụ."
       }
     ],
     "matching": [
       [
-        "May I begin the treatment?",
-        "Tôi có thể bắt đầu liệu trình được chưa?"
+        "Treatment steps",
+        "Các bước liệu trình"
       ],
       [
-        "Is the pressure okay?",
-        "Lực tay như vậy đã phù hợp chưa?"
+        "Skin concerns",
+        "Những vấn đề da quan tâm"
       ],
       [
-        "Of course. I’ll stop now.",
-        "Tất nhiên rồi. Tôi sẽ dừng ngay."
+        "Treatment room",
+        "Phòng treatment"
       ],
       [
-        "Would you like an extra blanket?",
-        "Bạn có muốn thêm chăn không?"
+        "Treatment bed",
+        "Giường treatment"
+      ],
+      [
+        "Position",
+        "Tư thế"
+      ],
+      [
+        "Comfortable",
+        "Thoải mái"
+      ],
+      [
+        "Extra blanket",
+        "Chăn thêm"
+      ],
+      [
+        "Cleanse",
+        "Làm sạch"
+      ],
+      [
+        "Cleanser",
+        "Sản phẩm làm sạch"
+      ],
+      [
+        "Makeup removal",
+        "Tẩy trang"
+      ],
+      [
+        "Treatment area",
+        "Vùng thực hiện liệu trình"
+      ],
+      [
+        "Pressure",
+        "Lực tay / áp lực"
+      ],
+      [
+        "Temperature",
+        "Nhiệt độ"
+      ],
+      [
+        "Discomfort",
+        "Sự khó chịu"
+      ],
+      [
+        "Adjust",
+        "Điều chỉnh"
+      ],
+      [
+        "Gentle",
+        "Nhẹ nhàng"
+      ],
+      [
+        "Apply",
+        "Thoa / đắp"
+      ],
+      [
+        "Remove",
+        "Loại bỏ / lấy đi"
+      ],
+      [
+        "Mask",
+        "Mặt nạ"
+      ],
+      [
+        "Pause the treatment",
+        "Tạm dừng liệu trình"
       ]
     ]
   },
@@ -1822,51 +2632,507 @@ export const chapters: Chapter[] = [
         "Kết quả khác nhau ở mỗi người.",
         "",
         "Không cam kết kết quả giống nhau."
+      ],
+      [
+        "Customer concern",
+        "Mối quan tâm của khách",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Complaint",
+        "Khiếu nại",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Feedback",
+        "Phản hồi",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Clarify",
+        "Làm rõ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Incident",
+        "Sự cố",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Manager",
+        "Quản lý",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Supervisor",
+        "Người giám sát / phụ trách",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Appointment time",
+        "Giờ hẹn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Fully booked",
+        "Đã kín lịch",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Availability",
+        "Khung giờ còn trống",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Accommodate",
+        "Sắp xếp tiếp nhận / đáp ứng",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Alternative time",
+        "Khung giờ thay thế",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Treatment menu",
+        "Menu dịch vụ",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Current price",
+        "Giá hiện tại",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Budget",
+        "Ngân sách",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Treatment option",
+        "Lựa chọn liệu trình",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Results vary",
+        "Kết quả khác nhau",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Follow up",
+        "Theo dõi / liên hệ lại",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Get back to you",
+        "Phản hồi lại cho bạn",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "Escalate the issue",
+        "Chuyển vấn đề lên người phụ trách",
+        "",
+        "Từ vựng trọng tâm của chương."
+      ],
+      [
+        "I’m sorry to hear that your experience wasn’t what you expected.",
+        "Tôi rất tiếc khi trải nghiệm của bạn chưa được như mong đợi.",
+        "",
+        "Phản hồi khi khách chưa hài lòng."
+      ],
+      [
+        "Thank you for bringing this to our attention.",
+        "Cảm ơn bạn đã cho chúng tôi biết vấn đề này.",
+        "",
+        "Ghi nhận phản ánh của khách."
+      ],
+      [
+        "I’ll report this to our manager so we can review it properly.",
+        "Tôi sẽ báo cáo quản lý để chúng tôi xem xét đầy đủ.",
+        "",
+        "Chuyển phản ánh đến quản lý."
+      ],
+      [
+        "We’ll follow up with you after reviewing the situation.",
+        "Chúng tôi sẽ liên hệ lại sau khi xem xét tình huống.",
+        "",
+        "Xác nhận bước follow-up."
+      ],
+      [
+        "I can explain what is included in this treatment.",
+        "Tôi có thể giải thích những gì bao gồm trong liệu trình này.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Would you like me to explain the difference between these two options?",
+        "Bạn có muốn tôi giải thích sự khác nhau giữa hai lựa chọn này không?",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "We can discuss a suitable option based on your goals and budget.",
+        "Chúng ta có thể trao đổi lựa chọn phù hợp dựa trên mục tiêu và ngân sách của bạn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Of course. Is there anything you’d like me to clarify before you decide?",
+        "Tất nhiên. Có điều gì bạn muốn tôi giải thích rõ hơn trước khi quyết định không?",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I understand your concern. The sensation varies by treatment and individual. Our specialist can explain what to expect.",
+        "Tôi hiểu lo lắng của bạn. Cảm giác tùy thuộc vào liệu trình và từng người. Chuyên viên của chúng tôi có thể giải thích điều bạn có thể trải nghiệm.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "That’s completely fine. Thank you for considering Sorella.",
+        "Hoàn toàn không sao. Cảm ơn bạn đã cân nhắc Sorella.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Results vary depending on your skin condition and individual response.",
+        "Kết quả phụ thuộc vào tình trạng da và phản ứng của từng người.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Our specialist will assess your skin before recommending a treatment.",
+        "Chuyên viên sẽ đánh giá da trước khi đề xuất liệu trình.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I don’t want to give you inaccurate information. Let me check with our specialist.",
+        "Tôi không muốn cung cấp thông tin thiếu chính xác. Để tôi kiểm tra với chuyên viên.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "The sensation can vary from person to person.",
+        "Cảm giác có thể khác nhau tùy từng người.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "If you notice an unusual reaction, please contact us so our team can assist you.",
+        "Nếu bạn nhận thấy phản ứng bất thường, vui lòng liên hệ để đội ngũ của chúng tôi hỗ trợ.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll ask the person in charge to speak with you.",
+        "Tôi sẽ nhờ người phụ trách trao đổi với bạn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Could you tell me a little more about what happened?",
+        "Bạn có thể chia sẻ thêm một chút về điều đã xảy ra không?",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I understand why this is concerning for you.",
+        "Tôi hiểu vì sao điều này khiến bạn lo lắng.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’m sorry. I’ll stop the treatment and call the person in charge.",
+        "Tôi xin lỗi. Tôi sẽ dừng liệu trình và gọi người phụ trách.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Thank you for telling me. I’ll stop and inform our specialist immediately.",
+        "Cảm ơn bạn đã cho tôi biết. Tôi sẽ dừng lại và thông báo ngay cho chuyên viên.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll stay with you and call our team for assistance.",
+        "Tôi sẽ ở bên bạn và gọi đội ngũ hỗ trợ.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I understand. Let me make sure you’re assisted safely.",
+        "Tôi hiểu. Để tôi đảm bảo bạn được hỗ trợ an toàn.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "I’ll get back to you shortly.",
+        "Tôi sẽ phản hồi lại bạn sớm.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
+      ],
+      [
+        "Feel free to contact us if you have any questions.",
+        "Đừng ngần ngại liên hệ với chúng tôi nếu bạn có bất kỳ câu hỏi nào.",
+        "",
+        "Mẫu câu giao tiếp trong tình huống thực tế."
       ]
     ],
     "scenarios": [
       {
-        "q": "Khách nói: “I need to think about it.” Bạn nên phản hồi thế nào?",
+        "q": "Khách đến muộn 20 phút và hỏi có thể đến không. Bạn nên phản hồi thế nào?",
         "options": [
-          "Of course. Is there anything you’d like me to clarify before you decide?",
+          "Yes, we will extend your appointment for sure.",
+          "You are too late. Leave.",
+          "Let me check with our team whether we can still accommodate your appointment."
+        ],
+        "a": 2,
+        "why": "Cần kiểm tra với đội ngũ trước khi xác nhận."
+      },
+      {
+        "q": "Khách hỏi giá nhưng bạn chưa chắc giá hiện tại. Bạn nói gì?",
+        "options": [
+          "I can offer any discount.",
+          "Let me check the current treatment menu for you.",
+          "The price is definitely this amount."
+        ],
+        "a": 1,
+        "why": "Không tự đoán giá hoặc tạo ưu đãi."
+      },
+      {
+        "q": "Khách nói dịch vụ quá đắt. Bạn nên phản hồi thế nào?",
+        "options": [
+          "I understand. We can review the options and see what may fit your budget.",
           "You must book today.",
           "This is the only option."
         ],
         "a": 0,
-        "why": "Tôn trọng quyết định và đề nghị giải thích thêm nếu khách cần."
+        "why": "Tôn trọng ngân sách, không gây áp lực."
       },
       {
-        "q": "Khách đến muộn. Bạn chưa biết có thể tiếp nhận hay không. Nên nói gì?",
+        "q": "Khách đang nóng rát trong treatment. Bạn cần nói và làm gì?",
         "options": [
-          "Let me check whether we can still accommodate your appointment.",
-          "No problem, we will extend your appointment.",
-          "You are too late."
+          "This is normal. Don’t worry.",
+          "Please continue until the end.",
+          "I’ll stop and inform our specialist immediately."
         ],
-        "a": 0,
-        "why": "Cần kiểm tra khả năng tiếp nhận trước khi xác nhận."
+        "a": 2,
+        "why": "Dừng và báo người phụ trách, không tự đánh giá mức độ."
       },
       {
-        "q": "Khách hỏi giá nhưng bạn chưa chắc mức giá hiện tại. Bạn nói gì?",
+        "q": "Khách không hài lòng và muốn gặp quản lý. Bạn phản hồi thế nào?",
         "options": [
-          "Let me check the current treatment menu for you.",
-          "The price is definitely...",
-          "I can make any discount."
+          "Please leave a positive review first.",
+          "I’ll ask our manager to speak with you.",
+          "You cannot speak to the manager."
+        ],
+        "a": 1,
+        "why": "Chuyển người phụ trách khi khách yêu cầu hoặc vượt thẩm quyền."
+      },
+      {
+        "q": "Khách hỏi liệu trình có chắc chắn hiệu quả không. Câu nào trung thực?",
+        "options": [
+          "Results vary from person to person.",
+          "The result is guaranteed.",
+          "Everyone gets the same result."
         ],
         "a": 0,
-        "why": "Tài liệu yêu cầu kiểm tra menu, không tự đoán giá hoặc ưu đãi."
+        "why": "Không cam kết kết quả; phản hồi theo nguyên tắc tài liệu."
+      },
+      {
+        "q": "Khách cần cân nhắc thêm trước khi đặt lịch. Bạn nói gì?",
+        "options": [
+          "You must decide now.",
+          "The offer will disappear in five minutes.",
+          "Of course. Is there anything you’d like me to clarify before you decide?"
+        ],
+        "a": 2,
+        "why": "Tôn trọng quyết định và đề nghị giải thích nếu cần."
+      },
+      {
+        "q": "Khách nói họ không muốn đặt lịch hôm nay. Bạn nên phản hồi thế nào?",
+        "options": [
+          "We cannot help you anymore.",
+          "That’s completely fine. Thank you for considering Sorella.",
+          "You have to book today."
+        ],
+        "a": 1,
+        "why": "Không gây áp lực khi khách từ chối."
+      },
+      {
+        "q": "Khách hỏi hai lựa chọn treatment khác nhau thế nào. Bạn nên đề nghị gì?",
+        "options": [
+          "Would you like me to explain the difference between these two options?",
+          "You should choose the expensive one.",
+          "There is no difference without checking."
+        ],
+        "a": 0,
+        "why": "Đây là câu mẫu giải thích giá trị và lựa chọn."
+      },
+      {
+        "q": "Khách hỏi liệu trình có đau không. Bạn nên phản hồi thế nào?",
+        "options": [
+          "It never hurts.",
+          "It always hurts.",
+          "The sensation varies by treatment and individual. Our specialist can explain what to expect."
+        ],
+        "a": 2,
+        "why": "Cảm giác tùy liệu trình và từng người; chuyên viên giải thích thêm."
+      },
+      {
+        "q": "Khách lo lắng về phản ứng bất thường sau treatment. Bạn nên làm gì?",
+        "options": [
+          "Recommend medication without authorization.",
+          "Ask them to contact the team so the appropriate person can assist.",
+          "Diagnose the reaction yourself."
+        ],
+        "a": 1,
+        "why": "Nhân viên không tự chẩn đoán hoặc kê thuốc."
+      },
+      {
+        "q": "Khách phàn nàn về trải nghiệm. Bạn nên mở lời thế nào?",
+        "options": [
+          "I’m sorry to hear that your experience wasn’t what you expected.",
+          "That is not our problem.",
+          "You must be mistaken."
+        ],
+        "a": 0,
+        "why": "Ghi nhận cảm xúc, không tranh luận."
+      },
+      {
+        "q": "Bạn cần hiểu rõ điều gì đã xảy ra. Câu hỏi nào phù hợp?",
+        "options": [
+          "Why are you complaining?",
+          "Can you leave now?",
+          "Could you tell me a little more about what happened?"
+        ],
+        "a": 2,
+        "why": "Hỏi làm rõ mà không gây đối đầu."
+      },
+      {
+        "q": "Khách cảm thấy chóng mặt trong treatment. Bạn nên nói gì?",
+        "options": [
+          "This is completely normal.",
+          "I’m sorry. I’ll stop the treatment and call the person in charge.",
+          "Please sit quietly and continue."
+        ],
+        "a": 1,
+        "why": "Dừng theo SOP và báo người phụ trách."
+      },
+      {
+        "q": "Khách nói da đang nóng rát. Bạn nên phản hồi thế nào?",
+        "options": [
+          "Thank you for telling me. I’ll stop and inform our specialist immediately.",
+          "It’s normal for everyone.",
+          "Please ignore the feeling."
+        ],
+        "a": 0,
+        "why": "Không tự đánh giá mức độ; dừng và báo chuyên viên."
+      },
+      {
+        "q": "Khách không hài lòng sau dịch vụ. Có nên xin Google review ngay không?",
+        "options": [
+          "Yes, ask repeatedly.",
+          "Ask them to give five stars.",
+          "No. Listen, resolve the issue and follow up first."
+        ],
+        "a": 2,
+        "why": "SOP yêu cầu không xin review khi khách chưa hài lòng."
+      },
+      {
+        "q": "Khách phản hồi tích cực sau trải nghiệm. Khi nào mới có thể mời review?",
+        "options": [
+          "Even if the guest is upset.",
+          "When the guest is happy and satisfied.",
+          "Immediately before asking how they feel."
+        ],
+        "a": 1,
+        "why": "SOP chỉ mời review sau phản hồi tích cực."
+      },
+      {
+        "q": "Bạn chưa chắc thông tin chuyên môn về phản ứng da. Bạn nên nói gì?",
+        "options": [
+          "I don’t want to give you inaccurate information. Let me check with our specialist.",
+          "I know exactly what happened.",
+          "You do not need to ask anyone."
+        ],
+        "a": 0,
+        "why": "Chuyển câu hỏi cho chuyên viên thay vì tự suy đoán."
+      },
+      {
+        "q": "Bạn cần báo cáo phản ánh để được xem xét đầy đủ. Câu nào phù hợp?",
+        "options": [
+          "I’ll ignore your feedback.",
+          "I’ll promise a refund right now.",
+          "I’ll report this to our manager so we can review it properly."
+        ],
+        "a": 2,
+        "why": "Không tự cam kết bồi thường; báo cáo quản lý."
       },
       {
         "q": "Công thức xử lý tình huống theo tài liệu là gì?",
         "options": [
+          "IGNORE → ARGUE → LEAVE",
           "LISTEN → ACKNOWLEDGE → CLARIFY → ACT → FOLLOW UP",
-          "SELL → PROMISE → CLOSE",
-          "IGNORE → RESPOND"
+          "SELL → PROMISE → CLOSE"
         ],
-        "a": 0,
-        "why": "Đây là công thức xử lý tình huống trong Chương 7."
+        "a": 1,
+        "why": "Đây là flow xử lý tình huống của Chương 7."
       }
     ],
     "matching": [
+      [
+        "Customer concern",
+        "Mối quan tâm của khách"
+      ],
+      [
+        "Complaint",
+        "Khiếu nại / phàn nàn"
+      ],
+      [
+        "Feedback",
+        "Phản hồi"
+      ],
+      [
+        "Clarify",
+        "Làm rõ"
+      ],
+      [
+        "Incident",
+        "Sự cố"
+      ],
+      [
+        "Manager",
+        "Quản lý"
+      ],
+      [
+        "Supervisor",
+        "Người giám sát / phụ trách"
+      ],
+      [
+        "Appointment time",
+        "Giờ hẹn"
+      ],
       [
         "Fully booked",
         "Đã kín lịch"
@@ -1876,16 +3142,44 @@ export const chapters: Chapter[] = [
         "Lịch trống / khả năng tiếp nhận"
       ],
       [
-        "Clarify",
-        "Làm rõ"
+        "Accommodate",
+        "Sắp xếp tiếp nhận"
+      ],
+      [
+        "Alternative time",
+        "Khung giờ thay thế"
+      ],
+      [
+        "Treatment menu",
+        "Menu dịch vụ"
+      ],
+      [
+        "Current price",
+        "Giá hiện tại"
+      ],
+      [
+        "Budget",
+        "Ngân sách"
+      ],
+      [
+        "Treatment option",
+        "Lựa chọn liệu trình"
+      ],
+      [
+        "Results vary",
+        "Kết quả khác nhau"
       ],
       [
         "Follow up",
-        "Phản hồi / liên hệ lại"
+        "Liên hệ / theo dõi lại"
       ],
       [
-        "Take your time",
-        "Cứ dành thời gian cân nhắc"
+        "Get back to you",
+        "Phản hồi lại cho bạn"
+      ],
+      [
+        "Escalate the issue",
+        "Chuyển vấn đề lên người phụ trách"
       ]
     ]
   },
