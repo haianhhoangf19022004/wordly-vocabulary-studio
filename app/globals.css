@@ -17,19 +17,23 @@
 .chapter-card p{font-size:13px}
 @media(max-width:650px){.exercise-block{padding:15px}.question p{font-size:13px}.option{font-size:12px}}
 
-/* Chapter reference tables */
-.summary-tables{margin:30px auto 0;max-width:980px;border-top:1px solid var(--line);padding-top:24px}
-.summary-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.summary-head h2{font-size:21px;color:var(--teal);margin:6px 0 0}
-.summary-head>span{font-size:11px;color:var(--muted);white-space:nowrap}
-.summary-block{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
-.summary-block h3{font-size:14px;color:var(--teal);margin:0 0 12px}
-.summary-scroll{overflow:auto;max-height:420px;border:1px solid #f0ece4;border-radius:7px}
-.summary-scroll table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
-.summary-scroll th{position:sticky;top:0;background:#f5f1e8;color:#786442;text-align:left;font-size:10px;letter-spacing:.5px}
-.summary-scroll th,.summary-scroll td{padding:10px 12px;border-bottom:1px solid #f0ece4;vertical-align:top;line-height:1.55}
-.summary-scroll td:first-child{font-weight:600;color:#31534c;min-width:210px}
-.summary-scroll tr:last-child td{border-bottom:0}
-.source-note{font-size:10px;color:#8a928d;line-height:1.6;margin:10px 2px}
-.tip small{display:block;margin-top:8px;color:#8a928d;font-size:10px;line-height:1.5}
-@media(max-width:650px){.summary-head{align-items:flex-start;flex-direction:column}.summary-head h2{font-size:18px}.summary-block{padding:12px}.summary-scroll{max-height:360px}}
+/* Chapter 09: core service learning hub */
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.service-card{min-height:168px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:20px 22px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;transition:.15s}
+.service-card:hover{border-color:#c6a66c;box-shadow:0 7px 20px #17443f0d;transform:translateY(-1px)}
+.service-index{font-size:9px;letter-spacing:1.3px;color:#987849;font-weight:700}
+.service-card h3{font-size:17px;line-height:1.35;color:var(--teal);margin:12px 0 5px}
+.service-card p{font-size:12px;line-height:1.5;color:#78827c;margin:0 0 15px}
+.service-open{margin-top:auto;display:flex;align-items:center;gap:5px;color:var(--teal);font-size:11px;font-weight:700}
+.summary-table-wrap{margin-top:24px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.summary-heading{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;background:#f7f4ed;color:var(--teal);font-size:13px}
+.summary-heading span{font-size:11px;color:#87918a;font-weight:400}
+.summary-scroll{overflow-x:auto}
+.summary-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
+.summary-table th{text-align:left;color:#8b7857;background:#fffdf9;font-size:10px;letter-spacing:.8px;padding:11px 15px;border-bottom:1px solid var(--line)}
+.summary-table td{padding:11px 15px;border-bottom:1px solid #f0eee8;color:#59665f;vertical-align:top}
+.summary-table tr:last-child td{border-bottom:0}
+.summary-table td:first-child{width:48%;color:var(--teal);font-weight:600}
+.table-speak{border:0;background:none;color:var(--teal);padding:0;display:inline-flex;align-items:center;gap:7px;text-align:left;font-weight:600}
+.table-speak svg{color:#9b865e;flex-shrink:0}
+@media(max-width:650px){.service-grid{grid-template-columns:1fr;gap:10px}.service-card{min-height:140px;padding:17px}.summary-heading{padding:13px}.summary-table{font-size:11px}.summary-table td,.summary-table th{padding:10px 11px}.service-card h3{font-size:16px}}
